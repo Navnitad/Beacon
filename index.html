@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customs Report Comparator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 Customs Report <span>Comparator</span></h1>
+      <p class="subtitle">Compare Amazon Customs Report with Broker's Customs Report</p>
+    </header>
+
+    <section class="upload-section">
+      <div class="upload-card" id="amazon-upload">
+        <div class="upload-icon">📦</div>
+        <h2>Amazon Customs Report</h2>
+        <p>Upload the Amazon-generated customs report</p>
+        <label class="upload-btn" for="amazon-file">Choose File</label>
+        <input type="file" id="amazon-file" accept=".xls,.xlsx,.xlm,.csv" hidden>
+        <span class="file-name" id="amazon-file-name">No file selected</span>
+      </div>
+
+      <div class="upload-card" id="broker-upload">
+        <div class="upload-icon">🏛️</div>
+        <h2>Broker's Customs Report</h2>
+        <p>Upload the broker's customs report</p>
+        <label class="upload-btn" for="broker-file">Choose File</label>
+        <input type="file" id="broker-file" accept=".xls,.xlsx,.xlm,.csv" hidden>
+        <span class="file-name" id="broker-file-name">No file selected</span>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="compare-btn" class="compare-btn" disabled>Compare Reports</button>
+    </div>
+
+    <section class="analysis-section" id="analysis" hidden>
+      <h2>📋 Comparison Analysis</h2>
+
+      <div class="summary-cards">
+        <div class="summary-card match"><span class="count" id="match-count">0</span><span class="label">Matched</span></div>
+        <div class="summary-card mismatch"><span class="count" id="mismatch-count">0</span><span class="label">Mismatched</span></div>
+        <div class="summary-card amazon-only"><span class="count" id="amazon-only-count">0</span><span class="label">Amazon Only</span></div>
+        <div class="summary-card broker-only"><span class="count" id="broker-only-count">0</span><span class="label">Broker Only</span></div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="results-table">
+          <thead>
+            <tr>
+              <th>Entry #</th>
+              <th>Item Description</th>
+              <th>Amazon Value ($)</th>
+              <th>Broker Value ($)</th>
+              <th>Difference ($)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
